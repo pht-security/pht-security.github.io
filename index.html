@@ -1162,6 +1162,24 @@ html, body { overflow: auto !important; }
   .decisor-item strong { color: #fff; display: block; margin-bottom: 3px; font-family: var(--mono); font-size: 0.8rem; color: var(--cyan); }
   @media (max-width: 760px) { .decisor-grid { grid-template-columns: 1fr; } }
 </style>
+<style id="pht-b2b-exec">
+  .b2b-exec-list { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; max-width: 640px; }
+  .b2b-exec-list li { padding: 10px 14px; background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.18); border-left: 3px solid var(--cyan); border-radius: 6px; font-size: 0.92rem; color: #dbe5f0; }
+  .b2b-exec-list strong { color: var(--cyan); font-family: var(--mono); }
+  .ciso-brief { margin-bottom: 14px; padding: 12px 14px; border-radius: 6px; background: rgba(0, 229, 255, 0.07); border-left: 3px solid var(--cyan); color: #d8f1f8; font-size: 0.92rem; line-height: 1.55; }
+  .tech-details { margin-top: 10px; border: 1px solid rgba(0, 229, 255, 0.22); border-radius: 6px; background: rgba(255, 255, 255, 0.02); padding: 10px 14px; }
+  .tech-details summary { cursor: pointer; font-family: var(--mono); font-size: 0.8rem; color: var(--cyan); letter-spacing: 0.8px; text-transform: uppercase; user-select: none; }
+  .tech-details summary:hover { color: var(--gold); }
+  .tech-details[open] summary { margin-bottom: 12px; color: var(--gold); }
+  .tech-details p { font-size: 0.86rem !important; color: #b8c2d0 !important; margin-bottom: 10px !important; }
+  .tech-details .cmd-list li { font-size: 0.82rem !important; padding: 8px 10px !important; }
+  .decisor-box { margin-top: 28px; padding: 24px 26px; border-radius: 10px; background: rgba(9, 13, 20, 0.95); border: 1px solid rgba(0, 229, 255, 0.28); border-left: 4px solid var(--gold); }
+  .decisor-box h3 { font-family: var(--display); font-size: 1.45rem; color: var(--gold); margin-bottom: 14px; letter-spacing: 1px; }
+  .decisor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .decisor-item { padding: 12px 14px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-soft); border-radius: 6px; font-size: 0.88rem; color: #cbd5e1; }
+  .decisor-item strong { display: block; margin-bottom: 3px; font-family: var(--mono); font-size: 0.8rem; color: var(--cyan); }
+  @media (max-width: 760px) { .decisor-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -1278,9 +1296,9 @@ html, body { overflow: auto !important; }
     <section id="arquitetura">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">// TOPOLOGIA REAL EM PRODUÇÃO</div>
-          <h2 class="sec-title">Lab de Arquitetura Interativo</h2>
-          <p class="sec-sub">Navegue pelos módulos reais do ecossistema PHT / Aegis / Phantom. Clique nas abas abaixo para inspecionar cada camada.</p>
+          <div class="sec-kicker">// TOPOLOGIA & ENGENHARIA EM PRODUÇÃO</div>
+          <h2 class="sec-title">Arquitetura de Defesa & IA Soberana — Visão Executiva e Técnica</h2>
+          <p class="sec-sub">Inspecione cada camada do ecossistema PHT / Aegis / Phantom. Clique nas abas abaixo e expanda as especificações de engenharia.</p>
           <div style="margin-top:16px;padding:14px 18px;border-radius:8px;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.35);border-left:4px solid #00e5ff;font-size:0.88rem;color:#d6e4f0;"><strong>[ COMPLIANCE & DEFESA ATIVA ]</strong> Não comercializamos nenhum tipo de ferramenta destinada a fins ilícitos ou mau uso. Todas as arquiteturas e demonstrações são voltadas exclusivamente à defesa corporativa, auditoria e ambientes autorizados sob NDA.</div>
         </div>
 
@@ -1304,16 +1322,20 @@ html, body { overflow: auto !important; }
             <div class="lab-split">
               <div class="lab-copy">
                 <h3>Borda Blindada & Defesa Dinâmica (AMTD)</h3>
-                <p>Nenhuma porta sensível fica exposta diretamente. O tráfego passa por PHT Proxy + Proxy Reverse com <strong>Automated Moving Target Defense (AMTD)</strong> em modo <code>ENFORCE</code>.</p>
-                <ul class="cmd-list">
-                  <li><code>Proxy Reverse & Workers C2</code> — Contenção de flood, SQLi, Path Traversal e payload overflow na borda (HTTP 403) antes de tocar a aplicação.</li>
-                  <li><code>Atuador AMTD</code> — Rotaciona rotas/upstreams automaticamente com healthcheck e rollback controlado quando detecta reconhecimento hostil.</li>
-                  <li><code>Autenticação Zero-Trust</code> — Validação de Bearer Token em banco canônico com isolamento estrito por tenant e controle de cota.</li>
-                </ul>
+                <div class="ciso-brief"><strong>Impacto para o CISO:</strong> Reduz a superfície de ataque exposta e contém tentativas de intrusão na borda (HTTP 403) antes que alcancem serviços internos ou bancos de dados.</div>
+                <p>Nenhuma porta sensível fica exposta diretamente. O tráfego atravessa o PHT Proxy + Proxy Reverse com <strong>Automated Moving Target Defense (AMTD)</strong> ativo em modo <code>ENFORCE</code>.</p>
+                <details class="tech-details" open>
+                  <summary>▸ Especificações técnicas de engenharia (Borda & AMTD)</summary>
+                  <ul class="cmd-list">
+                    <li><code>Proxy Reverse & Workers C2</code> — Filtragem ativa contra flood, SQLi, Path Traversal e payload overflow na borda antes de tocar a aplicação.</li>
+                    <li><code>Atuador AMTD em ENFORCE</code> — Rotaciona rotas e upstreams dinamicamente com healthcheck contínuo e rollback controlado ao detectar reconhecimento hostil.</li>
+                    <li><code>Autenticação Zero-Trust</code> — Validação estrita de Bearer Token em banco canônico com isolamento por tenant e controle granular de cota.</li>
+                  </ul>
+                </details>
               </div>
               <div class="shot-card">
                 <div class="shot-cap">[ CAPTURA REAL // PHT AEGISNET RADAR — FLUXO AO VIVO ]</div>
-                <img src="assets/aegis-live.png" alt="Aegis-Core Monitoramento Tático Live" onerror="const c=this.closest('.shot-card');if(c){c.style.display='none';const sp=c.closest('.lab-split');if(sp)sp.style.gridTemplateColumns='1fr';const sw=c.closest('.showcase-prints');if(sw && [...sw.querySelectorAll('.shot-card')].every(x=>x.style.display==='none'))sw.style.display='none';}" />
+                <img src="assets/aegis-live.png" alt="Aegis-Core Monitoramento Tático Live" />
               </div>
             </div>
           </div>
@@ -1323,16 +1345,20 @@ html, body { overflow: auto !important; }
             <div class="lab-split">
               <div class="lab-copy">
                 <h3>Telemetria Ring-0 (eBPF) & Vacinas MITRE ATT&CK</h3>
-                <p>Monitoramento direto no núcleo do Linux em milissegundos, correlacionado à matriz <strong>MITRE ATT&CK</strong> para gerar bloqueios e virtual patches instantâneos.</p>
-                <ul class="cmd-list">
-                  <li><code>4 Ganchos eBPF Ring-0</code> — <code>execve</code>, <code>process_exit_cleanup</code>, <code>socket_connect</code> e <code>mmap</code> vigiando o comportamento real dos processos no host.</li>
-                  <li><code>Anti-SSRF & SIGKILL</code> — Tentativas de reverse shell ou acesso indevido a metadados internos são abatidas direto no kernel.</li>
-                  <li><code>Virtual Patches & CTI</code> — Correlação automática de TTPs, fila de alertas MITRE e propagação rápida de regras defensivas via FastAPI.</li>
-                </ul>
+                <div class="ciso-brief"><strong>Impacto para o CISO:</strong> Visibilidade direta no kernel Linux sem depender apenas de agentes de espaço de usuário — encurtando a janela entre detecção e contenção para milissegundos.</div>
+                <p>Monitoramento direto no núcleo do sistema operacional correlacionado à matriz <strong>MITRE ATT&CK</strong> para resposta imediata e virtual patching.</p>
+                <details class="tech-details" open>
+                  <summary>▸ Especificações técnicas de engenharia (Kernel eBPF & MITRE)</summary>
+                  <ul class="cmd-list">
+                    <li><code>4 Ganchos eBPF Ring-0</code> — Instrumentação direta em <code>execve</code>, <code>process_exit_cleanup</code>, <code>socket_connect</code> e <code>mmap</code> vigiando execução e conexões reais no host.</li>
+                    <li><code>Anti-SSRF & Contenção no Kernel</code> — Tentativas de reverse shell ou acesso indevido a metadados internos são interrompidas via <code>SIGKILL</code> direto no núcleo.</li>
+                    <li><code>Virtual Patches & CTI</code> — Correlação automática de TTPs, fila de alertas MITRE e propagação rápida de regras defensivas via API FastAPI.</li>
+                  </ul>
+                </details>
               </div>
               <div class="shot-card">
                 <div class="shot-cap">[ CAPTURA REAL // PAINEL 05 — MATRIZ MITRE ATT&CK & VIRTUAL PATCHES ]</div>
-                <img src="assets/aegis-mitre.png" alt="Painel 05 Matriz MITRE ATT&CK" onerror="const c=this.closest('.shot-card');if(c){c.style.display='none';const sp=c.closest('.lab-split');if(sp)sp.style.gridTemplateColumns='1fr';const sw=c.closest('.showcase-prints');if(sw && [...sw.querySelectorAll('.shot-card')].every(x=>x.style.display==='none'))sw.style.display='none';}" />
+                <img src="assets/aegis-mitre.png" alt="Painel 05 Matriz MITRE ATT&CK" />
               </div>
             </div>
           </div>
@@ -1342,16 +1368,26 @@ html, body { overflow: auto !important; }
             <div class="lab-split">
               <div class="lab-copy">
                 <h3>Phantom — IA Poliglota & 6 Sub-Agentes</h3>
-                <p>Orquestradora autônoma conectada ao <strong>Vault Obsidian</strong> e memória operacional em grafos, operando em ambiente isolado com modo autônomo (padrão Codex / ReAct).</p>
-                <ul class="cmd-list">
-                  <li><code>6 Sub-Agentes Autorizados</code> — <code>VANGUARD</code> (OSINT), <code>SHIELD</code> (Defesa), <code>ESPECTRO</code> (Análise), <code>ORACULO</code> (Correlação), <code>ARQUITETO</code> (Design) e <code>FORJA</code> (Código em Rust, Zig, Go, Python, Assembly e SCADA).</li>
-                  <li><code>Teclado Tático Web</code> — Comandos nativos <code>!ajuda</code>, <code>!limpar</code>, <code>!diag</code>, <code>!vanguard</code>, <code>!alvo</code> e listagem direta de Skills desbloqueadas.</li>
-                  <li><code>Blindagem de Saída</code> — Filtro anti-SSRF, sanitização de resposta e avaliação de perímetro externo logo no login.</li>
-                </ul>
+                <div class="ciso-brief"><strong>Impacto para o CISO:</strong> Inteligência artificial sob soberania institucional — memória persistente local, zero retenção em provedores externos e auditoria técnica ponta a ponta.</div>
+                <p>Orquestradora autônoma conectada ao <strong>Vault Obsidian (.md)</strong> e memória operacional em grafos <strong>Neo4j</strong>, operando em ambiente isolado com padrão ReAct / Codex.</p>
+                <details class="tech-details" open>
+                  <summary>▸ Especificações técnicas de engenharia (Phantom & Orquestração)</summary>
+                  <ul class="cmd-list">
+                    <li><code>6 Sub-Agentes Especializados</code> — <code>VANGUARD</code> (OSINT), <code>SHIELD</code> (Defesa), <code>ESPECTRO</code> (Análise), <code>ORACULO</code> (Correlação em grafos), <code>ARQUITETO</code> (Design) e <code>FORJA</code> (Engenharia em Rust, Zig, Go, Python, Assembly e SCADA).</li>
+                    <li><code>Diagnóstico & Validação E2E</code> — Análise automatizada de conflitos de arquitetura, isolamento de processos e validação em produção sem vazamento de segredos.</li>
+                    <li><code>Blindagem de Perímetro e Saída</code> — Filtro anti-SSRF, sanitização estrita de respostas e isolamento de contexto por tenant.</li>
+                  </ul>
+                </details>
               </div>
-              <div class="shot-card">
-                <div class="shot-cap">[ CAPTURA REAL // PHT WEB TERMINAL — PHANTOM ONLINE ]</div>
-                <img src="assets/phantom-terminal.png" alt="PHT Web Terminal Phantom" onerror="const c=this.closest('.shot-card');if(c){c.style.display='none';const sp=c.closest('.lab-split');if(sp)sp.style.gridTemplateColumns='1fr';const sw=c.closest('.showcase-prints');if(sw && [...sw.querySelectorAll('.shot-card')].every(x=>x.style.display==='none'))sw.style.display='none';}" />
+              <div style="display:grid; gap:14px;">
+                <div class="shot-card">
+                  <div class="shot-cap">[ 01 // PHANTOM — RAIO-X DE ARQUITETURA & DETECÇÃO DE CONFLITOS ]</div>
+                  <img src="assets/phantom-raiox.jpg" alt="Phantom Raio-X de Arquitetura" />
+                </div>
+                <div class="shot-card">
+                  <div class="shot-cap">[ 02 // ENTREGA & VALIDAÇÃO E2E EM PRODUÇÃO ]</div>
+                  <img src="assets/phantom-entrega.jpg" alt="Phantom Implementação e Validação E2E" />
+                </div>
               </div>
             </div>
           </div>
@@ -1361,22 +1397,20 @@ html, body { overflow: auto !important; }
             <div class="lab-split">
               <div class="lab-copy">
                 <h3>Aegis // Commerce Control Soberano</h3>
-                <p>Esteira comercial própria em CLI e API, sem dependência de gateways terceirizados, com rastreabilidade forense ponta a ponta.</p>
-                <ul class="cmd-list">
-                  <li><code>Pagamentos Diretos</code> — Suporte a PIX e Cripto (BTC, LTC, XMR) com conferência verificada, idempotência e proteção contra referências duplicadas.</li>
-                  <li><code>Integridade Criptográfica</code> — Manifestos de release assinados com <code>SHA-256</code> e <code>Ed25519</code>, proteção anti-rollback e vinculação de licença.</li>
-                  <li><code>Qualificação & NDA</code> — Módulos restritos de Red/Purple Team passam por triagem de escopo autorizado e assinatura de NDA antes da liberação.</li>
-                </ul>
+                <div class="ciso-brief"><strong>Impacto para o CISO:</strong> Governança contratual, emissão de licenças vinculadas a hardware (HWID) e rastreabilidade forense sem exposição de dados financeiros a terceiros.</div>
+                <p>Esteira comercial e de licenciamento própria em CLI e API, com controle de integridade criptográfica e trilha completa de auditoria.</p>
+                <details class="tech-details" open>
+                  <summary>▸ Especificações técnicas de engenharia (Governança & Criptografia)</summary>
+                  <ul class="cmd-list">
+                    <li><code>Liquidação & Idempotência</code> — Suporte a PIX e Cripto (BTC, LTC, XMR) com chaves de idempotência, conferência verificada e bloqueio de referências duplicadas.</li>
+                    <li><code>Integridade Criptográfica</code> — Manifestos de release assinados com <code>SHA-256</code> e <code>Ed25519</code>, proteção anti-rollback e vinculação criptográfica ao HWID.</li>
+                    <li><code>Qualificação & NDA Dinâmico</code> — Módulos corporativos e restritos exigem qualificação de escopo e assinatura formal de NDA antes da emissão do token privado.</li>
+                  </ul>
+                </details>
               </div>
               <div class="shot-card">
-                <div class="shot-cap">[ ARQUITETURA DE ENTREGA // VERIFIED FULFILLMENT ]</div>
-                <div style="padding: 22px; font-family: var(--mono); font-size: 0.84rem; color: #c9d1d9; line-height: 1.8;">
-                  <span style="color: var(--red);">[1]</span> Pedido registrado via SKU (Aegis C2 / Skills / Marketplace)<br/>
-                  <span style="color: var(--gold);">[2]</span> Triagem de Escopo / NDA (itens restritos)<br/>
-                  <span style="color: var(--cyan);">[3]</span> Liquidação verificada (PIX / BTC / LTC / XMR)<br/>
-                  <span style="color: var(--emerald);">[4]</span> Assinatura Ed25519 + Liberação automática no Vault<br/><br/>
-                  <span style="color: var(--muted);">// Status: PAID_VERIFIED → UNLOCKED</span>
-                </div>
+                <div class="shot-cap">[ CAPTURA REAL // PHT AEGIS COMMERCE CONTROL — ENGINE DE PRODUÇÃO ]</div>
+                <img src="assets/aegis-commerce.jpg" alt="PHT Aegis Commerce Control CLI" />
               </div>
             </div>
           </div>
