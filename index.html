@@ -1434,8 +1434,8 @@ html, body { overflow: auto !important; }
             <div class="pricing-name">Phantom IA</div>
             <div class="pricing-audience">Usuários / Profissionais / PMEs</div>
             <div class="pricing-desc">Plataforma de Inteligência Artificial Multiagente para o público civil. Agentes especializados, ferramentas integradas, OSINT, Micro-RAG, memória em grafos Neo4j e inferência assistida. Capacidade cirúrgica para análise de malware, esteganografia e geração avançada de scripts.</div>
-            <div class="pricing-value">R$ 79,90 / R$ 189,90</div>
-            <div class="pricing-value-note">R$ 79,90/mês para membros da comunidade | R$ 189,90/mês para público externo. Plano Cloud Mensal ou Local Dedicada (NDA + HWID).</div>
+            <div class="pricing-value">R$ 249,90 <span style="font-size:1rem;color:#9aa0ad;">/ mês</span></div>
+            <div class="pricing-value-note">Plano Cloud Mensal (Multiagente + BYO-GPU) ou Licença Local Dedicada B2B (a partir de R$ 3.500,00 — NDA + HWID).</div>
             <button type="button" data-aegis-sku="SKU_02" onclick="iniciarFluxoAegis('SKU_02', event)" class="btn-purchase featured-btn">[ ADQUIRIR PHANTOM IA ]</button>
           </div>
 
@@ -1949,7 +1949,7 @@ html, body { overflow: auto !important; }
         `• FORJA     -> Código de produção (Rust, Zig, Go, Python, Assembly, SCADA)`,
       '!planos':
         `[AEGIS COMMERCE CONTROL // SOLUÇÕES CORPORATIVAS]\n` +
-        `• [SKU_02] Phantom IA         -> R$ 79,90 (membros) | R$ 189,90 (externo) ou Local B2B\n` +
+        `• [SKU_02] Phantom IA         -> R$ 249,90/mês (Cloud) | Local B2B a partir de R$ 3.500,00\n` +
         `• [SKU_04] Aegis C2           -> Commerce, Edge Defense (eBPF/AMTD) & Enterprise\n` +
         `• [SKU_05] Consultoria PHT    -> R$ 3.500,00 (Escopo 5–7 dias c/ ou s/ NDA)\n` +
         `• [SKU_06] Phantom (APT)      -> Licenciamento Institucional (emulação embutida)`,
@@ -2040,14 +2040,14 @@ html, body { overflow: auto !important; }
       "SKU_01": {
         nome: "Comunidade VIP",
         product_code: "COMUNIDADE_VIP",
-        preco: "R$ 29,90/mês | ou R$ 297,00/ano",
+        preco: "R$ 49,90/mês | ou R$ 497,00/ano",
         metodos: ["PIX", "BTC", "LTC", "XMR"],
         subplanos: [
           {
             id: "VIP_MENSAL",
             offer_code: "VIP_MENSAL",
             plan_name: "VIP_MENSAL",
-            label: "Plano Mensal — R$ 29,90 / mês (30 dias)",
+            label: "Plano Mensal — R$ 49,90 / mês (30 dias)",
             nda_required: false,
             require_doc: false,
             machine_required: false,
@@ -2055,13 +2055,13 @@ html, body { overflow: auto !important; }
             scope_required: false,
             delivery_modality: "COMMUNITY",
             custom_contact_label: "> NÚMERO OU @HANDLE DO TELEGRAM <span class='req'>*</span>",
-            preco: "R$ 29,90 / mês"
+            preco: "R$ 49,90 / mês"
           },
           {
             id: "VIP_ANUAL",
             offer_code: "VIP_ANUAL",
             plan_name: "VIP_ANUAL",
-            label: "Plano Anual — R$ 297,00 / ano (365 dias)",
+            label: "Plano Anual — R$ 497,00 / ano (365 dias)",
             nda_required: false,
             require_doc: false,
             machine_required: false,
@@ -2069,21 +2069,21 @@ html, body { overflow: auto !important; }
             scope_required: false,
             delivery_modality: "COMMUNITY",
             custom_contact_label: "> NÚMERO OU @HANDLE DO TELEGRAM <span class='req'>*</span>",
-            preco: "R$ 297,00 / ano"
+            preco: "R$ 497,00 / ano"
           }
         ]
       },
       "SKU_02": {
         nome: "Phantom IA",
         product_code: "APT_CHAT",
-        preco: "R$ 79,90 (Comunidade) | R$ 189,90 (Externo)",
+        preco: "R$ 249,90/mês (Cloud) | Local B2B sob consulta",
         metodos: ["PIX", "BTC", "LTC", "XMR"],
         subplanos: [
           {
             id: "APT_CLOUD_PROMO",
             offer_code: "APT_CLOUD_PROMO",
             plan_name: "PROMO_30D",
-            label: "Phantom IA Cloud — Exclusivo Comunidade PHT Zero-Day (R$ 79,90/mês)",
+            label: "Phantom IA Cloud — Membros Comunidade PHT Zero-Day (R$ 149,90/mês)",
             community_agc_required: true,
             nda_required: false,
             require_doc: false,
@@ -2091,13 +2091,13 @@ html, body { overflow: auto !important; }
             quote_required: false,
             scope_required: false,
             delivery_modality: "API_CLOUD",
-            preco: "R$ 79,90 / 30 dias (Exclusivo Comunidade PHT Zero-Day)"
+            preco: "R$ 149,90 / 30 dias (Membros Comunidade PHT Zero-Day)"
           },
           {
             id: "APT_CLOUD_REGULAR",
             offer_code: "APT_CLOUD_REGULAR",
             plan_name: "REGULAR_30D",
-            label: "Phantom IA Cloud — Mensal Regular / Público Externo (R$ 189,90/mês)",
+            label: "Phantom IA Cloud — Plano Corporativo / Mensal (R$ 249,90/mês)",
             community_agc_required: false,
             nda_required: false,
             require_doc: false,
@@ -2105,13 +2105,13 @@ html, body { overflow: auto !important; }
             quote_required: false,
             scope_required: false,
             delivery_modality: "API_CLOUD",
-            preco: "R$ 189,90 / 30 dias (Público Externo — Acesso Direto)"
+            preco: "R$ 249,90 / 30 dias (Plano Corporativo / Mensal)"
           },
           {
             id: "LOCAL_B2B",
             offer_code: "APT_LOCAL_B2B",
             plan_name: "LOCAL_B2B",
-            label: "Phantom IA Local Dedicada — Exclusivo Comunidade PHT Zero-Day (R$ 79,90 — NDA + HWID)",
+            label: "Phantom IA Local Dedicada — B2B (A partir de R$ 3.500,00 — NDA + HWID)",
             community_agc_required: true,
             nda_required: true,
             require_doc: true,
@@ -2119,7 +2119,7 @@ html, body { overflow: auto !important; }
             quote_required: false,
             scope_required: false,
             delivery_modality: "LOCAL_INSTALL",
-            preco: "R$ 79,90 (Exclusivo Comunidade PHT Zero-Day — NDA + HWID)"
+            preco: "Sob Consulta — a partir de R$ 3.500,00 (NDA + HWID)"
           }
         ]
       },
