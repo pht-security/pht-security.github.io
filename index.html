@@ -2558,6 +2558,18 @@ html, body { overflow: auto !important; }
       btnSubmit.textContent = "[ SINCRONIZANDO COM AEGIS CORE... ]";
       btnSubmit.disabled = true;
 
+      try {
+        payload._aegis_pow = await resolverDesafioSoberanoAegis(btnSubmit);
+        payload._hp_website = "";
+        btnSubmit.textContent = "[ SINCRONIZANDO COM AEGIS CORE... ]";
+      } catch (powErr) {
+        estadoModalAtual.isSubmitting = false;
+        btnSubmit.textContent = textoOriginalBtn;
+        btnSubmit.disabled = false;
+        exibirErroModal(powErr && powErr.message ? powErr.message : "Falha na validação criptográfica local.");
+        return;
+      }
+
       const controller = new AbortController();
       const timerId = setTimeout(() => controller.abort(), AEGIS_FETCH_TIMEOUT_MS);
 
@@ -2603,6 +2615,72 @@ html, body { overflow: auto !important; }
         btnSubmit.textContent = textoOriginalBtn;
         btnSubmit.disabled = false;
       }
+    }
+
+    // [AEGIS-SOVEREIGN-POW-CLIENT-V1]
+    async function resolverDesafioSoberanoAegis(btnSubmit) {
+      if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === "undefined") {
+        throw new Error("Navegador incompatível com WebCrypto SHA-256 nativo.");
+      }
+      if (btnSubmit) {
+        btnSubmit.textContent = "[ VALIDANDO PROVA CRIPTOGRÁFICA... ]";
+      }
+      const initCtrl = new AbortController();
+      const initTimer = setTimeout(() => initCtrl.abort(), 12000);
+      let initResp;
+      try {
+        initResp = await fetch(AEGIS_CHECKOUT_ENDPOINT, {
+          method: "POST",
+          mode: "cors",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({ op: "init", _hp_website: "" }),
+          signal: initCtrl.signal
+        });
+      } finally {
+        clearTimeout(initTimer);
+      }
+      if (!initResp || !initResp.ok) {
+        throw new Error("Falha na negociação criptográfica de borda.");
+      }
+      const initJson = await initResp.json();
+      if (!initJson || !initJson.ok || !initJson.pow || !initJson.pow.nonce) {
+        throw new Error("Desafio criptográfico inválido recebido da borda.");
+      }
+
+      const pow = initJson.pow;
+      const diff = Number(pow.diff) || 18;
+      const encoder = new TextEncoder();
+      const mask = (0xFFFFFFFF << (32 - diff)) >>> 0;
+
+      let counter = 0;
+      let solution = "";
+      while (true) {
+        const candidate = counter.toString(16);
+        const buf = await window.crypto.subtle.digest("SHA-256", encoder.encode(`${pow.nonce}:${candidate}`));
+        const view = new DataView(buf);
+        const top32 = view.getUint32(0, false);
+        if ((top32 & mask) === 0) {
+          solution = candidate;
+          break;
+        }
+        counter++;
+        if ((counter & 0x0FFF) === 0) {
+          await new Promise(r => setTimeout(r, 0));
+        }
+      }
+
+      return {
+        v: pow.v,
+        nonce: pow.nonce,
+        ts: pow.ts,
+        exp: pow.exp,
+        diff: pow.diff,
+        sig: pow.sig,
+        solution
+      };
     }
 
     function renderizarRespostaRealCheckout(data, nomeProduto, metodo, hwid) {
