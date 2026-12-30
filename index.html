@@ -1433,7 +1433,7 @@ html, body { overflow: auto !important; }
             <div class="pricing-tag">// PHANTOM IA — DESTAQUE</div>
             <div class="pricing-name">Phantom IA</div>
             <div class="pricing-audience">Usuários / Profissionais / PMEs</div>
-            <div class="pricing-desc">Plataforma de Inteligência Artificial Multiagente para o público civil. Agentes especializados, ferramentas integradas, OSINT, Micro-RAG, memória em grafos Neo4j e inferência assistida. Capacidade cirúrgica para análise de malware, esteganografia e geração avançada de scripts.</div>
+            <div class="pricing-desc">Plataforma de Inteligência Artificial Multiagente para operação técnica e corporativa B2B. Agentes especializados, ferramentas integradas, OSINT, Micro-RAG, memória em grafos Neo4j e inferência assistida. Capacidade cirúrgica para análise de malware, esteganografia e geração avançada de scripts.</div>
             <div class="pricing-value">R$ 249,90 <span style="font-size:1rem;color:#9aa0ad;">/ mês</span></div>
             <div class="pricing-value-note">Plano Cloud Mensal (Multiagente + BYO-GPU) ou Licença Local Dedicada B2B (a partir de R$ 3.500,00 — NDA + HWID).</div>
             <button type="button" data-aegis-sku="SKU_02" onclick="iniciarFluxoAegis('SKU_02', event)" class="btn-purchase featured-btn">[ ADQUIRIR PHANTOM IA ]</button>
@@ -2076,7 +2076,7 @@ html, body { overflow: auto !important; }
       "SKU_02": {
         nome: "Phantom IA",
         product_code: "APT_CHAT",
-        preco: "R$ 249,90/mês (Cloud) | Local B2B sob consulta",
+        preco: "R$ 249,90/mês ou R$ 2.998,80/ano fechado (PIX, BTC, LTC, XMR)",
         metodos: ["PIX", "BTC", "LTC", "XMR"],
         subplanos: [
           {
@@ -2106,6 +2106,20 @@ html, body { overflow: auto !important; }
             scope_required: false,
             delivery_modality: "API_CLOUD",
             preco: "R$ 249,90 / 30 dias (Plano Corporativo / Mensal)"
+          },
+          {
+            id: "APT_CLOUD_ANNUAL",
+            offer_code: "APT_CLOUD_ANNUAL",
+            plan_name: "ANNUAL_365D",
+            label: "Phantom IA Enterprise B2B — Anual Fechado (R$ 2.998,80 / 365 dias — pagamento único)",
+            community_agc_required: false,
+            nda_required: false,
+            require_doc: false,
+            machine_required: false,
+            quote_required: false,
+            scope_required: false,
+            delivery_modality: "API_CLOUD",
+            preco: "R$ 2.998,80 / 365 dias (Pagamento único — PIX, BTC, LTC, XMR)"
           },
           {
             id: "LOCAL_B2B",
