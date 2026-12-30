@@ -1451,7 +1451,7 @@ html, body { overflow: auto !important; }
             </div>
             <div class="pricing-value">Sob Consulta</div>
             <div class="pricing-value-note">/ ano — Base Commerce Control. Edge Defense e Enterprise sob qualificação B2B.</div>
-            <button type="button" data-aegis-sku="SKU_04" disabled class="btn-purchase consult-btn">[ SOB CONSULTA ]</button>
+            <a href="#contato" class="btn-purchase featured-btn">[ SOB CONSULTA ]</a>
           </div>
 
           <div class="pricing-card">
@@ -1459,7 +1459,7 @@ html, body { overflow: auto !important; }
             <div class="pricing-name">Consultoria PHT</div>
             <div class="pricing-audience">Empresas / B2B Premium</div>
             <div class="pricing-desc">Arquitetura de Segurança, Engenharia Ofensiva & Resiliência C2: diagnóstico profundo de infraestruturas críticas, modelagem avançada de ameaças e implantação de contramedidas baseadas em engenharia de kernel (eBPF) e Defesa Ativa em Movimento (AMTD).</div>
-            <div class="pricing-value">R$ Sob Consulta</div>
+            <div class="pricing-value">Sob Consulta</div>
             <div class="pricing-value-note">Por contratação — escopo de 5 a 7 dias (com ou sem NDA).</div>
             <button type="button" data-aegis-sku="SKU_05" onclick="iniciarFluxoAegis('SKU_05', event)" class="btn-purchase">[ AGENDAR CONSULTORIA ]</button>
           </div>
@@ -1471,7 +1471,7 @@ html, body { overflow: auto !important; }
             <div class="pricing-desc">Plataforma avançada de IA multiagente, investigação digital, análise técnica e correlação de evidências. Recuperação de conhecimento local no Vault Obsidian, persistência em grafos Neo4j e operação air-gapped sob requisitos institucionais e de estado — já incluindo motor nativo de emulação adversária e orquestração Red/Purple Team embutido.</div>
             <div class="pricing-value">Sob Consulta</div>
             <div class="pricing-value-note">Licenciamento institucional e implantação dedicada.</div>
-            <button type="button" data-aegis-sku="SKU_06" disabled class="btn-purchase consult-btn">[ SOB CONSULTA ]</button>
+            <a href="#contato" class="btn-purchase featured-btn">[ SOB CONSULTA ]</a>
           </div>
         </div>
       
@@ -1951,7 +1951,7 @@ html, body { overflow: auto !important; }
         `[AEGIS COMMERCE CONTROL // SOLUÇÕES CORPORATIVAS]\n` +
         `• [SKU_02] Phantom IA         -> R$ 249,90/mês (Cloud) | Local B2B a partir de R$ 3.500,00\n` +
         `• [SKU_04] Aegis C2           -> Commerce, Edge Defense (eBPF/AMTD) & Enterprise\n` +
-        `• [SKU_05] Consultoria PHT    -> R$ 3.500,00 (Escopo 5–7 dias c/ ou s/ NDA)\n` +
+        `• [SKU_05] Consultoria PHT    -> Sob Consulta (Escopo 5–7 dias c/ ou s/ NDA)\n` +
         `• [SKU_06] Phantom (APT)      -> Licenciamento Institucional (emulação embutida)`,
       '!skills':
         `[LOJA DE SKILLS // VAULT OBSIDIAN]\n` +
@@ -2189,7 +2189,7 @@ html, body { overflow: auto !important; }
       "SKU_05": {
         nome: "Consultoria PHT",
         product_code: "CONSULTORIA_PHT",
-        preco: "R$ 3.500,00 (Por Escopo — 5 a 7 dias)",
+        preco: "Sob Consulta (Por Escopo — 5 a 7 dias)",
         metodos: ["PIX", "BTC", "LTC", "XMR"],
         subplanos: [
           {
@@ -2203,7 +2203,7 @@ html, body { overflow: auto !important; }
             quote_required: false,
             scope_required: true,
             delivery_modality: "CONSULTING_STANDARD",
-            preco: "R$ 3.500,00 (Contratação por escopo — 5 a 7 dias)"
+            preco: "Sob Consulta (Contratação por escopo — 5 a 7 dias)"
           },
           {
             id: "CONSULTING_NDA",
@@ -2216,7 +2216,7 @@ html, body { overflow: auto !important; }
             quote_required: false,
             scope_required: true,
             delivery_modality: "CONSULTING_NDA",
-            preco: "R$ 3.500,00 (Contratação por escopo 5 a 7 dias + NDA)"
+            preco: "Sob Consulta (Contratação por escopo 5 a 7 dias + NDA)"
           }
         ]
       },
@@ -2272,7 +2272,7 @@ html, body { overflow: auto !important; }
       errBox.style.display = "block";
     }
 
-    const AEGIS_LOCKED_SKUS = new Set(["SKU_03", "SKU_04", "SKU_06"]);
+    const AEGIS_LOCKED_SKUS = new Set(["SKU_03", "SKU_04"]);
 
     function iniciarFluxoAegis(sku, evt) {
       if (AEGIS_LOCKED_SKUS.has(sku)) {
